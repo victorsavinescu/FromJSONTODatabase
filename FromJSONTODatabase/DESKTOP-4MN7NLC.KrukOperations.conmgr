@@ -1,0 +1,16 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="DESKTOP-4MN7NLC.KrukOperations"
+  DTS:DTSID="{53D4DADD-DD50-405F-9219-F1A2DF710D2F}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=DESKPOP-4MN7NCL/SIRIUS;User ID=krukadmin;Provider=SSISOLEDB.6;Persist Security Info=True;Location=192.168.1.17;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAjFbKSXLPiUqN4LkiqaLLxAAAAAACAAAAAAAQZgAAAAEAACAAAADrbI6hzas2ZwXM+oNp6E/Y2ABlBuFiDC4YgPjB6CAXYgAAAAAOgAAAAAIAACAAAABkX9IAd8oBAJQzwlJuccYYzgRZVg8U/W/HGdiM++jfmoAAAABk7BwxmP3ijs4TSMo9K4S2zNiTvrBa0Y9AHACop9R+Ip6uqM7nwfD+BiyOi81UrQl5nZGA/TNiT9bPBwAYP4H3GuIM/QPo8WSck9se3miVkSXQe4cxTlm3NFtFhYCjjl6tPm2X8YD6Kk4E6mYS4gtuePp1eZnT7R496Rsd3IHmh0AAAAA9eJn3X22VjUS4kSXnrhqQ2RnFLEQAjsSDVMuTlCQotagFBCDkQFvg8qxFB7YXP+Fl+NsXQH+3U+SocX7K8kyS</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

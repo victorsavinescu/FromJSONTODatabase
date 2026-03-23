@@ -1,0 +1,1629 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/23/2026 9:55:24 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-4MN7NLC"
+  DTS:CreatorName="DESKTOP-4MN7NLC\Victor"
+  DTS:DTSID="{F07BB857-A64E-417C-8DA4-AF021E66AFC0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5131.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{7E9E2016-4470-4C78-A89B-09A6DE6E313A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-4MN7NLC\SIRIUS.KrukOperations1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5012AC09-FC98-4CDA-B1F9-ACBD9EE84FDB}"
+      DTS:ObjectName="DESKTOP-4MN7NLC\SIRIUS.KrukOperations1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-4MN7NLC\SIRIUS;Initial Catalog=KrukOperations;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Trust Server Certificate=True;Application Name=SSIS-Package-{5012AC09-FC98-4CDA-B1F9-ACBD9EE84FDB}DESKTOP-4MN7NLC\SIRIUS.KrukOperations1;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{FC5EE602-006B-40EB-B675-E747C1BAB5C4}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\Victor\Downloads\telemetry_events.json">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Column 0"
+              DTS:DTSID="{F5F86F2D-5005-4A6F-A8AB-7EEF0BCAE04B}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\FromJSONToSQLTables"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{121A048E-B2F0-471D-BD7A-7C3524C21314}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FromJSONToSQLTables"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\FromJSONToSQLTables\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input].Columns[_RowIndex]"
+                      cachedDataType="i8"
+                      cachedName="_RowIndex"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[_RowIndex]" />
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input].Columns[event_id]"
+                      cachedDataType="i8"
+                      cachedName="event_id"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[event_id]" />
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input].Columns[device_id]"
+                      cachedDataType="i8"
+                      cachedName="device_id"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[device_id]" />
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input].Columns[ts]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ts"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[ts]" />
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input].Columns[metric]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="metric"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[metric]" />
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input].Columns[value]"
+                      cachedDataType="decimal"
+                      cachedName="value"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[value]" />
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input].Columns[battery]"
+                      cachedDataType="i8"
+                      cachedName="battery"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[battery]" />
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input].Columns[fw]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="fw"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[fw]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of _RowIndex]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1024"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of _RowIndex]"
+                      name="Copy of _RowIndex"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[_RowIndex]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of event_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1024"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of event_id]"
+                      name="Copy of event_id"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[event_id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of device_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1024"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of device_id]"
+                      name="Copy of device_id"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[device_id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ts]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1024"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ts]"
+                      name="Copy of ts"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[ts]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of metric]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1024"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of metric]"
+                      name="Copy of metric"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[metric]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of value]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1024"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of value]"
+                      name="Copy of value"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[value]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of battery]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1024"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of battery]"
+                      name="Copy of battery"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[battery]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of fw]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="1024"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of fw]"
+                      name="Copy of fw"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[fw]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FromJSONToSQLTables\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FromJSONToSQLTables\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Output].Columns[Column 0]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Column 0]"
+                      length="50"
+                      lineageId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Output].Columns[Column 0]"
+                      name="Column 0"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Column 0]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Column 0" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FromJSONToSQLTables\Import Column"
+              componentClassID="Microsoft.Inserter"
+              contactInfo="Import Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Reads data from files and adds it to columns in a data flow. For example, use an input column of file paths to import photographs from a directory."
+              name="Import Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input]"
+                  name="Import Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input].Columns[Copy of fw]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1024"
+                      cachedName="Copy of fw"
+                      errorOrTruncationOperation="File Open"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of fw]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the output column to receive the file data."
+                          name="FileDataColumnID">#{Package\FromJSONToSQLTables\0:invalid}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="TRUE if the file is expected to begin with a BOM"
+                          name="ExpectBOM">false</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input].Columns[Copy of battery]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1024"
+                      cachedName="Copy of battery"
+                      errorOrTruncationOperation="File Open"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of battery]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the output column to receive the file data."
+                          name="FileDataColumnID">#{Package\FromJSONToSQLTables\0:invalid}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="TRUE if the file is expected to begin with a BOM"
+                          name="ExpectBOM">false</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input].Columns[Copy of value]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1024"
+                      cachedName="Copy of value"
+                      errorOrTruncationOperation="File Open"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of value]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the output column to receive the file data."
+                          name="FileDataColumnID">#{Package\FromJSONToSQLTables\0:invalid}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="TRUE if the file is expected to begin with a BOM"
+                          name="ExpectBOM">false</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input].Columns[Copy of metric]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1024"
+                      cachedName="Copy of metric"
+                      errorOrTruncationOperation="File Open"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of metric]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the output column to receive the file data."
+                          name="FileDataColumnID">#{Package\FromJSONToSQLTables\0:invalid}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="TRUE if the file is expected to begin with a BOM"
+                          name="ExpectBOM">false</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input].Columns[Copy of ts]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1024"
+                      cachedName="Copy of ts"
+                      errorOrTruncationOperation="File Open"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ts]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the output column to receive the file data."
+                          name="FileDataColumnID">#{Package\FromJSONToSQLTables\0:invalid}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="TRUE if the file is expected to begin with a BOM"
+                          name="ExpectBOM">false</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input].Columns[Copy of device_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1024"
+                      cachedName="Copy of device_id"
+                      errorOrTruncationOperation="File Open"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of device_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the output column to receive the file data."
+                          name="FileDataColumnID">#{Package\FromJSONToSQLTables\0:invalid}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="TRUE if the file is expected to begin with a BOM"
+                          name="ExpectBOM">false</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input].Columns[Copy of event_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1024"
+                      cachedName="Copy of event_id"
+                      errorOrTruncationOperation="File Open"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of event_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the output column to receive the file data."
+                          name="FileDataColumnID">#{Package\FromJSONToSQLTables\0:invalid}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="TRUE if the file is expected to begin with a BOM"
+                          name="ExpectBOM">false</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input].Columns[Copy of _RowIndex]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1024"
+                      cachedName="Copy of _RowIndex"
+                      errorOrTruncationOperation="File Open"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of _RowIndex]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the output column to receive the file data."
+                          name="FileDataColumnID">#{Package\FromJSONToSQLTables\0:invalid}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="TRUE if the file is expected to begin with a BOM"
+                          name="ExpectBOM">false</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output]"
+                  exclusionGroup="1"
+                  name="Import Column Output"
+                  synchronousInputId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Ts]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Ts]"
+                      name="Ts" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[DeviceId]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[DeviceId]"
+                      name="DeviceId" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Event_Id]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Event_Id]"
+                      name="Event_Id" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Battery]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Battery]"
+                      name="Battery" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Fw]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Fw]"
+                      name="Fw" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Values]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Values]"
+                      name="Values" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Metric]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[Metric]"
+                      name="Metric" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[RowIndex]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output].Columns[RowIndex]"
+                      name="RowIndex" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Import Column Error Output"
+                  synchronousInputId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[battery]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[battery]"
+                      name="battery" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[fw]"
+                      codePage="1252"
+                      dataType="text"
+                      description="fw"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="IgnoreFailure"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[fw]"
+                      name="fw" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[metric]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[metric]"
+                      name="metric" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[_RowIndex]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[_RowIndex]"
+                      name="_RowIndex" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[event_id]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[event_id]"
+                      name="event_id" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[device_id]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[device_id]"
+                      name="device_id" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[ts]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[ts]"
+                      name="ts" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[value]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="File Read"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Error Output].Columns[value]"
+                      name="value" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FromJSONToSQLTables\JSON Extract"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="KingswaySoft Inc.; http://www.kingswaysoft.com; support@kingswaysoft.com; Copyright (c) 2011-2025 KingswaySoft Inc."
+              description="Extract column data from a JSON document."
+              name="JSON Extract"
+              usesDispositions="true"
+              version="5">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="Design">[]</property>
+                <property
+                  containsID="true"
+                  dataType="System.Int32"
+                  description="Specifies the input column that contains the document to extract."
+                  expressionType="Notify"
+                  name="DocumentInputColumn">#{Package\FromJSONToSQLTables\-1:invalid}</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the text qualifier to use when merging repeated values."
+                  expressionType="Notify"
+                  name="IsRepeatedTextQualifier">Double-Quote ( " )</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the text delimiter to use when merging repeated values."
+                  expressionType="Notify"
+                  name="IsRepeatedTextDelimiter">Comma ( , )</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how to read null values from the document."
+                  expressionType="Notify"
+                  name="NullMode"
+                  typeConverter="KingswaySoft.IntegrationToolkit.ProductivityPack.JsonExtractNullMode">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the timzone to convert DateTimes to"
+                  expressionType="Notify"
+                  name="OutputTimezone"
+                  typeConverter="KingswaySoft.IntegrationToolkit.ProductivityPack.TimeZone">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the text encoding to use when reading the document."
+                  expressionType="Notify"
+                  name="Encoding">65001</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies if document node names are case insensitive."
+                  expressionType="Notify"
+                  name="NodeNamesAreCaseInsensitive">false</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">KingswaySoft.IntegrationToolkit.ProductivityPack.JsonExtractComponent</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\FromJSONToSQLTables\JSON Extract.Inputs[PrimaryInput]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  name="PrimaryInput">
+                  <externalMetadataColumns
+                    isUsed="True" />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output]"
+                  isErrorOut="true"
+                  name="Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorOutputName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorOutputName]"
+                      name="ErrorOutputName" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorColumnName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorColumnName]"
+                      name="ErrorColumnName" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorMessage]"
+                      dataType="wstr"
+                      length="2048"
+                      lineageId="Package\FromJSONToSQLTables\JSON Extract.Outputs[Error Output].Columns[ErrorMessage]"
+                      name="ErrorMessage" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FromJSONToSQLTables\JSON Merge"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="KingswaySoft Inc.; http://www.kingswaysoft.com; support@kingswaysoft.com; Copyright (c) 2011-2025 KingswaySoft Inc."
+              description="Create a JSON document from column data."
+              name="JSON Merge"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="8">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="Design">[]</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies if the linkId &amp; parentLinkId values used for merging child &amp; parent inputs are scrambled (true) or grouped (false)."
+                  expressionType="Notify"
+                  name="LinkIdsAreScrambled">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the max size of JSON document to output."
+                  expressionType="Notify"
+                  name="MergeMode"
+                  typeConverter="KingswaySoft.IntegrationToolkit.ProductivityPack.DocumentMergeMode">2</property>
+                <property
+                  dataType="System.Boolean"
+                  description="When true the output JSON has line breaks and indents for human readability. When false the output JSON is a single line of text."
+                  expressionType="Notify"
+                  name="PrintPretty">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the batch size for 'Every Batch' Merge Mode."
+                  expressionType="Notify"
+                  name="BatchSize">1000</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how to write null values in the merged document."
+                  expressionType="Notify"
+                  name="NullMode"
+                  typeConverter="KingswaySoft.IntegrationToolkit.ProductivityPack.JsonMergeNullMode">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how to write empty arrays in the merged document."
+                  expressionType="Notify"
+                  name="EmptyArrayMode"
+                  typeConverter="KingswaySoft.IntegrationToolkit.ProductivityPack.JsonEmptyArrayMode">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how to write empty objects in the merged document."
+                  expressionType="Notify"
+                  name="EmptyObjectMode"
+                  typeConverter="KingswaySoft.IntegrationToolkit.ProductivityPack.JsonEmptyObjectMode">1</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the text qualifier to use when splitting values to be repeated in the final document."
+                  expressionType="Notify"
+                  name="IsRepeatedTextQualifier">Double-Quote ( " )</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the text qualifier to use when splitting values to be repeated in the final document."
+                  expressionType="Notify"
+                  name="IsRepeatedTextDelimiter">Comma ( , )</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the text encoding to use in the merged document."
+                  expressionType="Notify"
+                  name="Encoding">65001</property>
+                <property
+                  containsID="true"
+                  dataType="System.Int32"
+                  description="The name of the output column to direct the merged JSON to."
+                  expressionType="Notify"
+                  name="OutputColumnId">#{Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Output].Columns[MergedJson]}</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">KingswaySoft.IntegrationToolkit.ProductivityPack.JsonMergeComponent</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\FromJSONToSQLTables\JSON Merge.Inputs[&lt;Create New Input&gt;]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="&lt;Create New Input&gt;">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="ParentId"
+                      name="ParentId">-1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="ParentColumnId"
+                      name="ParentColumnId">-1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="IdField"
+                      name="IdField">-1</property>
+                  </properties>
+                  <externalMetadataColumns
+                    isUsed="True" />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Error Output]"
+                  isErrorOut="true"
+                  name="Default Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Error Output].Columns[ErrorMessage]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Error Output].Columns[ErrorMessage]"
+                      name="ErrorMessage" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Output]"
+                  name="Default Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Output].Columns[MergedJson]"
+                      codePage="65001"
+                      dataType="text"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Default Output].Columns[MergedJson]"
+                      name="MergedJson" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output]"
+                  isErrorOut="true"
+                  name="Orphaned Children Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Input Name]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Input Name]"
+                      name="Input Name" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Column Name]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Column Name]"
+                      name="Column Name" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Column Value]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Column Value]"
+                      name="Column Value" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Parent Input Name]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Parent Input Name]"
+                      name="Parent Input Name" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Parent Column Name]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[Parent Column Name]"
+                      name="Parent Column Name" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[ErrorMessage]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\FromJSONToSQLTables\JSON Merge.Outputs[Orphaned Children Error Output].Columns[ErrorMessage]"
+                      name="ErrorMessage" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FromJSONToSQLTables\JSON Source"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="KingswaySoft Inc.; http://www.kingswaysoft.com; support@kingswaysoft.com; Copyright (c) 2011-2025 KingswaySoft Inc."
+              description="Retrieves JSON documents and extracts them into columns."
+              name="JSON Source"
+              usesDispositions="true"
+              version="5">
+              <properties>
+                <property
+                  dataType="System.String"
+                  name="Design">[{"NodeType":1,"OutputType":"Output","OutputOrColumnName":"Root","Children":[{"NodeType":2,"OutputType":"None","Children":[{"NodeName":"event_id","NodeType":3,"OutputType":"Column","OutputOrColumnName":"event_id"},{"NodeName":"device_id","NodeType":3,"OutputType":"Column","OutputOrColumnName":"device_id"},{"NodeName":"ts","NodeType":3,"OutputType":"Column","OutputOrColumnName":"ts"},{"NodeName":"metric","NodeType":3,"OutputType":"Column","OutputOrColumnName":"metric"},{"NodeName":"value","NodeType":3,"OutputType":"Column","OutputOrColumnName":"value"},{"NodeName":"payload","NodeType":2,"OutputType":"None","Children":[{"NodeName":"battery","NodeType":3,"OutputType":"Column","OutputOrColumnName":"battery"},{"NodeName":"fw","NodeType":3,"OutputType":"Column","OutputOrColumnName":"fw"}]}]}]}]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the text qualifier to use when merging repeated values."
+                  expressionType="Notify"
+                  name="IsRepeatedTextQualifier">Double-Quote ( " )</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the text delimiter to use when merging repeated values."
+                  expressionType="Notify"
+                  name="IsRepeatedTextDelimiter">Comma ( , )</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how to read null values from the document."
+                  expressionType="Notify"
+                  name="NullMode"
+                  typeConverter="KingswaySoft.IntegrationToolkit.ProductivityPack.JsonExtractNullMode">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the timzone to convert DateTimes to"
+                  expressionType="Notify"
+                  name="OutputTimezone"
+                  typeConverter="KingswaySoft.IntegrationToolkit.ProductivityPack.TimeZone">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the text encoding to use when reading the document."
+                  expressionType="Notify"
+                  name="Encoding">65001</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies if document node names are case insensitive."
+                  expressionType="Notify"
+                  name="NodeNamesAreCaseInsensitive">false</property>
+                <property
+                  dataType="System.String"
+                  description="The relative path of the HTTP request that will be combined with the base path from the connection manager."
+                  expressionType="Notify"
+                  name="RelativePath"></property>
+                <property
+                  dataType="System.String"
+                  description="The body of the HTTP request."
+                  expressionType="Notify"
+                  name="RequestBody"></property>
+                <property
+                  dataType="System.String"
+                  description="The headers that will be used in the request."
+                  expressionType="Notify"
+                  name="RequestHeaders">[{"Key":"Accept","Value":{"IsExpression":false,"Value":"application/json"}}]</property>
+                <property
+                  dataType="System.String"
+                  description="The query string parameters that will be used in the request."
+                  expressionType="Notify"
+                  name="RequestQueryStringParameters">[]</property>
+                <property
+                  dataType="System.String"
+                  description="The expression that determines if requests should keep being sent."
+                  expressionType="Notify"
+                  name="RequestAgainRule"></property>
+                <property
+                  dataType="System.String"
+                  description="The HTTP Method to use when sending requests."
+                  expressionType="Notify"
+                  name="HttpMethod">GET</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the variable to get the json document from."
+                  expressionType="Notify"
+                  name="InputVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the path to the Item to get the json document from."
+                  expressionType="Notify"
+                  name="LocalFilePath">C:\Users\Victor\Downloads\telemetry_events.json</property>
+                <property
+                  dataType="System.Int32"
+                  description="The max number of identical requests that will be before an error is raised."
+                  expressionType="Notify"
+                  name="MaxIdenticalRequests">1</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">KingswaySoft.IntegrationToolkit.ProductivityPack.JsonSourceComponent</property>
+              </properties>
+              <outputs>
+                <output
+                  refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Root"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.Int32"
+                      description="KeyField"
+                      name="KeyField">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[_RowIndex]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.Int32"
+                      description="RowIndexField"
+                      name="RowIndexField">#{Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[_RowIndex]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.Int32"
+                      description="ParentId"
+                      name="ParentId">#{Package\FromJSONToSQLTables\-1:invalid}</property>
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[_RowIndex]"
+                      dataType="i8"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[_RowIndex]"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[_RowIndex]"
+                      name="_RowIndex"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[event_id]"
+                      dataType="i8"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[event_id]"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[event_id]"
+                      name="event_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[device_id]"
+                      dataType="i8"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[device_id]"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[device_id]"
+                      name="device_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[ts]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[ts]"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[ts]"
+                      name="ts"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[metric]"
+                      dataType="wstr"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[metric]"
+                      length="50"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[metric]"
+                      name="metric"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[value]"
+                      dataType="decimal"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[value]"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[value]"
+                      name="value"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[battery]"
+                      dataType="i8"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[battery]"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[battery]"
+                      name="battery"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[fw]"
+                      dataType="wstr"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[fw]"
+                      length="50"
+                      lineageId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].Columns[fw]"
+                      name="fw"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[_RowIndex]"
+                      dataType="i8"
+                      name="_RowIndex" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[event_id]"
+                      dataType="i8"
+                      name="event_id" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[device_id]"
+                      dataType="i8"
+                      name="device_id" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[ts]"
+                      dataType="dbTimeStamp"
+                      name="ts" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[metric]"
+                      dataType="wstr"
+                      length="50"
+                      name="metric" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[value]"
+                      dataType="decimal"
+                      name="value" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[battery]"
+                      dataType="i8"
+                      name="battery" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root].ExternalColumns[fw]"
+                      dataType="wstr"
+                      length="50"
+                      name="fw" />
+                  </externalMetadataColumns>
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FromJSONToSQLTables\SQL Server Destination"
+              componentClassID="Microsoft.SQLServerDestination"
+              contactInfo="SQL Server Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;5"
+              description="SQL Server Destination"
+              name="SQL Server Destination"
+              version="5">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.String"
+                  description="The name of the database object to copy data into."
+                  expressionType="Notify"
+                  name="BulkInsertTableName">[dbo].[Telemetry]</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies that any constraints on the destination object are checked during the data copy operation. Corresponds to the bulk insert CHECK_CONSTRAINTS option."
+                  name="BulkInsertCheckConstraints">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of the first row to copy. Corresponds to the bulk insert FIRSTROW option."
+                  expressionType="Notify"
+                  name="BulkInsertFirstRow">-1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies that any insert triggers defined on the destination object will execute during the data copy. Corresponds to the bulk insert FIRE_TRIGGERS option."
+                  name="BulkInsertFireTriggers">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Corresponds to the bulk insert KEEPIDENTITY option."
+                  name="BulkInsertKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null copied to the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="BulkInsertKeepNulls">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of the last row to copy. Corresponds to the bulk insert LASTROW option."
+                  expressionType="Notify"
+                  name="BulkInsertLastRow">-1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of syntax errors and compilation errors that can occur before the data copy operation is canceled. Each row that cannot be copied is ignored and counted as one error. Corresponds to the bulk insert MAXERRORS option."
+                  name="BulkInsertMaxErrors">-1</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies how the data to be copied is sorted. Corresponds to the bulk insert ORDER option."
+                  expressionType="Notify"
+                  name="BulkInsertOrder"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies that a table-level lock is acquired for the duration of the data copy operation. Corresponds to the bulk insert TABLOCK option."
+                  name="BulkInsertTablock">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies in seconds the amount of time the SQL Destination adapter will wait before terminating if there is no data available for insertion.  A timeout value of 0 means the SQL Destination adapter will not time out."
+                  expressionType="Notify"
+                  name="Timeout">30</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion."
+                  name="MaxInsertCommitSize">0</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FromJSONToSQLTables\SQL Server Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-4MN7NLC\SIRIUS.KrukOperations1]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-4MN7NLC\SIRIUS.KrukOperations1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input]"
+                  hasSideEffects="true"
+                  name="SQL Server Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input].Columns[Column 0]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Column 0"
+                      externalMetadataColumnId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input].ExternalColumns[Payload]"
+                      lineageId="Package\FromJSONToSQLTables\Flat File Source.Outputs[Flat File Source Output].Columns[Column 0]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input].ExternalColumns[Id]"
+                      dataType="i8"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input].ExternalColumns[DeviceId]"
+                      dataType="i4"
+                      name="DeviceId" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input].ExternalColumns[Ts]"
+                      dataType="dbTimeStamp2"
+                      name="Ts"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input].ExternalColumns[Metric]"
+                      dataType="wstr"
+                      length="50"
+                      name="Metric" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input].ExternalColumns[Value]"
+                      dataType="numeric"
+                      name="Value"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input].ExternalColumns[Payload]"
+                      dataType="nText"
+                      name="Payload" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\FromJSONToSQLTables.Paths[Data Conversion Output]"
+              endId="Package\FromJSONToSQLTables\Import Column.Inputs[Import Column Input]"
+              name="Data Conversion Output"
+              startId="Package\FromJSONToSQLTables\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\FromJSONToSQLTables.Paths[Import Column Output]"
+              endId="Package\FromJSONToSQLTables\SQL Server Destination.Inputs[SQL Server Destination Input]"
+              name="Import Column Output"
+              startId="Package\FromJSONToSQLTables\Import Column.Outputs[Import Column Output]" />
+            <path
+              refId="Package\FromJSONToSQLTables.Paths[Root]"
+              endId="Package\FromJSONToSQLTables\Data Conversion.Inputs[Data Conversion Input]"
+              name="Root"
+              startId="Package\FromJSONToSQLTables\JSON Source.Outputs[Root]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="202,42"
+          Id="Package\FromJSONToSQLTables"
+          TopLeft="98,176" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\FromJSONToSQLTables">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="156,42"
+          Id="Package\FromJSONToSQLTables\Flat File Source"
+          TopLeft="124,62" />
+        <NodeLayout
+          Size="194,42"
+          Id="Package\FromJSONToSQLTables\SQL Server Destination"
+          TopLeft="688,361" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\FromJSONToSQLTables\Import Column"
+          TopLeft="852,224" />
+        <EdgeLayout
+          Id="Package\FromJSONToSQLTables.Paths[Import Column Output]"
+          TopLeft="927.5,266">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-142.5,95"
+              Start="0,0"
+              End="-142.5,87.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,43.5"
+                    Point2="0,47.5"
+                    Point3="-4,47.5" />
+                  <mssgle:LineSegment
+                    End="-138.5,47.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-138.5,47.5"
+                    Point2="-142.5,47.5"
+                    Point3="-142.5,51.5" />
+                  <mssgle:LineSegment
+                    End="-142.5,87.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-79.25,52.5,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="145,42"
+          Id="Package\FromJSONToSQLTables\JSON Extract"
+          TopLeft="124,187" />
+        <NodeLayout
+          Size="142,42"
+          Id="Package\FromJSONToSQLTables\JSON Merge"
+          TopLeft="315,191" />
+        <NodeLayout
+          Size="146,42"
+          Id="Package\FromJSONToSQLTables\JSON Source"
+          TopLeft="576,100" />
+        <NodeLayout
+          Size="161,42"
+          Id="Package\FromJSONToSQLTables\Data Conversion"
+          TopLeft="806,120" />
+        <EdgeLayout
+          Id="Package\FromJSONToSQLTables.Paths[Root]"
+          TopLeft="722,121">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,20"
+              Start="0,0"
+              End="76.5,20">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="38,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="38,0"
+                    Point2="42,0"
+                    Point3="42,4" />
+                  <mssgle:LineSegment
+                    End="42,16" />
+                  <mssgle:CubicBezierSegment
+                    Point1="42,16"
+                    Point2="42,20"
+                    Point3="46,20" />
+                  <mssgle:LineSegment
+                    End="76.5,20" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="34,-22,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FromJSONToSQLTables.Paths[Data Conversion Output]"
+          TopLeft="886.5,162">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="41,62"
+              Start="0,0"
+              End="41,54.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27"
+                    Point2="0,31"
+                    Point3="4,31" />
+                  <mssgle:LineSegment
+                    End="37,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="37,31"
+                    Point2="41,31"
+                    Point3="41,35" />
+                  <mssgle:LineSegment
+                    End="41,54.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="12.5,36,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\FromJSONToSQLTables\SQL Server Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="telemetry_events.json"
+  DTS:DTSID="{B45AD7E5-8F2D-4400-A69E-4AC932451926}"
+  DTS:CreationName="FILE">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="C:\Users\Victor\Downloads\telemetry_events.json" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
